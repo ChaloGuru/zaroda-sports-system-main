@@ -2,6 +2,7 @@
 
 import * as React from "react";
 import Link from "next/link";
+import { schoolSignupPaused } from "@/lib/school-signup";
 import Image from "next/image";
 import { useRouter } from "next/navigation";
 import { useForm } from "react-hook-form";
@@ -227,7 +228,11 @@ export default function SignupPage() {
             </Button>
             <p className="text-center text-sm text-muted">
               Joining a championship as a school?{" "}
-              <Link href="/school-signup" className="text-primary hover:underline">Sign up with your KNEC code</Link>
+              {schoolSignupPaused() ? (
+                <span className="font-medium text-amber-700">School sign up is paused for now.</span>
+              ) : (
+                <Link href="/school-signup" className="text-primary hover:underline">Sign up with your KNEC code</Link>
+              )}
             </p>
             <p className="text-center text-xs text-muted">
               By creating an account you agree to our{" "}

@@ -18,9 +18,34 @@ import { schoolSignupSchema, type SchoolSignupInput } from "@/lib/validations";
 import { apiGet, apiPost } from "@/lib/api-client";
 import { KENYA_COUNTIES, countyCode, getSubcounties, regionOfCounty } from "@/lib/kenya-counties";
 import { sameArea } from "@/lib/jurisdiction";
+import { schoolSignupPaused, SCHOOL_SIGNUP_PAUSED_MESSAGE } from "@/lib/school-signup";
 import type { SignupAreas } from "@/app/api/school-signup/areas/route";
 
 export default function SchoolSignupPage() {
+  return schoolSignupPaused() ? <SignupPaused /> : <SchoolSignupForm />;
+}
+
+function SignupPaused() {
+  return (
+    <div className="container max-w-xl py-16">
+      <Card>
+        <CardHeader>
+          <CardTitle>School sign up is paused</CardTitle>
+        </CardHeader>
+        <CardContent className="space-y-4">
+          <div role="alert" className="rounded-md border border-amber-300 bg-amber-50 p-4 text-sm text-amber-900">
+            {SCHOOL_SIGNUP_PAUSED_MESSAGE}
+          </div>
+          <Button asChild className="w-full" size="lg">
+            <Link href="/login">Go to login</Link>
+          </Button>
+        </CardContent>
+      </Card>
+    </div>
+  );
+}
+
+function SchoolSignupForm() {
   const router = useRouter();
   const [submitting, setSubmitting] = React.useState(false);
 

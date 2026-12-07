@@ -48,6 +48,8 @@ vi.mock("@/lib/prisma", () => ({
   },
 }));
 
+process.env.NEXT_PUBLIC_SCHOOL_SIGNUP_OPEN = "true";
+
 const { POST: signup } = await import("@/app/api/school-signup/route");
 const { GET: listChampionships, POST: push } = await import("@/app/api/school-account/championships/route");
 const { GET: listAreas } = await import("@/app/api/school-signup/areas/route");
@@ -121,6 +123,20 @@ describe("county codes and regions", () => {
     expect(regionOfCounty("Nakuru")).toBe("Rift Valley");
     expect(regionOfCounty("Nairobi")).toBe("Nairobi");
     expect(regionOfCounty("Mombasa")).toBe("Coast");
+  });
+});
+
+describe("paused school signup", () => {
+  it("refuses new schools with a clear message while paused", async () => {
+    process.env.NEXT_PUBLIC_SCHOOL_SIGNUP_OPEN = "false";
+    try {
+      const res = await signUp();
+      expect(res.status).toBe(503);
+      expect((await res.json()).error).toMatch(/paused/);
+      expect(txAccountCreate).not.toHaveBeenCalled();
+    } finally {
+      process.env.NEXT_PUBLIC_SCHOOL_SIGNUP_OPEN = "true";
+    }
   });
 });
 

@@ -7,6 +7,7 @@ import { rateLimit, getClientIp } from "@/lib/rate-limit";
 import { toErrorResponse } from "@/lib/authorize";
 import { regionOfCounty } from "@/lib/kenya-counties";
 import { findChainConflict } from "@/lib/jurisdiction";
+import { schoolSignupPaused, SCHOOL_SIGNUP_PAUSED_MESSAGE } from "@/lib/school-signup";
 
 export const dynamic = "force-dynamic";
 
@@ -14,6 +15,7 @@ const CODE_TAKEN = "This KNEC code has already been used to sign up a school";
 
 /** A school signs itself up with its KNEC code, which can only ever be used once. */
 export async function POST(request: Request) {
+  if (schoolSignupPaused()) return NextResponse.json({ error: SCHOOL_SIGNUP_PAUSED_MESSAGE }, { status: 503 });
   try {
     const limit = await rateLimit(`school-signup:${getClientIp(request)}`, 10, 60_000);
     if (!limit.allowed) {
