@@ -15,6 +15,7 @@ const SECTIONS: GuideSection[] = [
     body: [
       "Sign up as a school or open-tournament organizer to get a free account. You'll immediately be able to create Inter School-level championships at no cost.",
       "Log in any time from the \"Log in\" link in the top navigation. Your dashboard is where you manage every championship you run.",
+      "To keep Zaroda Sports on your phone's home screen, install the ZARODA SCHOOL app from zarodaschool.com/apps: it opens Zaroda School, Sports, KSEF and Books in one place.",
     ],
   },
   {
@@ -24,11 +25,13 @@ const SECTIONS: GuideSection[] = [
       "Inter School level is always free. Zone, Sub-County, County, Regional, and National levels require a one-time payment per championship - see Pricing for rates.",
       "In the championship's settings, \"Area covered\" sets the base, zone, sub-county or region the championship belongs to. For an Inter School championship, enter the base name so schools at that base can find it; left blank, every school in the county can join. Changing the area later keeps all the championship's data.",
       "Promotions follow the area: a school can't be promoted into a championship outside its own zone, sub-county, county or region.",
+      "Open tournaments stand alone: they can't promote teams to another championship, and no championship can promote into them.",
     ],
   },
   {
     title: "3. Signing up as a school",
     body: [
+      "School sign up may be paused at times. When it is, the Sign up and Log in pages say so: new schools can't register, but schools that already have an account can still log in as usual.",
       "Schools joining a championship sign up with their KNEC code from the \"Sign up with your KNEC code\" link on the Log in or Sign up page. The KNEC code must start with your county's code and can only be used by one school.",
       "Fill in your school's place from the top down: county (which sets your region), sub-county, zone, then Inter School base. The sub-county must be one in your county. The zone field suggests the zones already known in your sub-county, and the base field the bases known in your zone - pick yours from the list if it's there.",
       "Each base belongs to one zone and each zone to one sub-county. Once a school has signed up, its base and zone set that chain for the county: if you put a known base in a different zone, or a known zone in a different sub-county, signup is refused and tells you where it belongs.",
@@ -55,25 +58,35 @@ const SECTIONS: GuideSection[] = [
       "Use the Fixtures & Pooling tab to group teams into pools, generate a round-robin schedule, and record match scores.",
       "Standings update automatically and rank by total points, with tie-breakers applied. For multi-day championships, each fixture shows its match day.",
       "Once pool play finishes, advance the top teams from each pool into the knockout stage with one click - no manual re-entry needed.",
+      "The knockout is drawn as a seeded bracket from the pool standings: pool winners meet runners-up from other pools, teams from the same pool are kept apart in the first round, and when the number of teams is not a full bracket the top seeds get a bye (shown as \"Bye - through to the next round\"). Later rounds follow the bracket in order.",
       "Each sport has its own points scale for win/draw/loss (e.g. football is 3/1/0, chess is 2/1/0). For chess, table tennis, and badminton - scored as boards or games won rather than goals - enter the boards/games each team won as the match score; standings then apply that sport's points scale the same way as any other ball game.",
     ],
   },
   {
-    title: "6. Roles for your officiating team",
+    title: "6. Fees and payments (M-Pesa)",
+    body: [
+      "All payments on Zaroda Sports are by M-Pesa through TUMA: the payer types their M-Pesa number and approves the PIN prompt on their phone.",
+      "Open tournaments: before opening registration, the organiser connects their own TUMA account under Payout Account on the dashboard (the TUMA email and the API key from Developer API in the TUMA merchant portal). The key is checked with TUMA, stored encrypted and never shown again. Teams then pay the registration fee straight into the organiser's account - Zaroda takes no commission and never holds the money. Without a connected account, teams can't pay.",
+      "School championships (Zone level and up): the championship fee is paid to Zaroda, as shown on the Pricing page.",
+      "Questions and refunds for an open tournament's entry fee are between the team and the organiser.",
+    ],
+  },
+  {
+    title: "7. Roles for your officiating team",
     body: [
       "Assign championship-scoped roles so specific people can help run the event: Tournament Admin, Scorekeeper, Official, Game Coordinator (for a specific ball game like football), or an athletics chief official (Callroom Manager, Track Judge, Field Judge, Recorder).",
       "These roles automatically expire once the championship ends, so access doesn't linger indefinitely.",
     ],
   },
   {
-    title: "7. Public results, rankings, and sharing",
+    title: "8. Public results, rankings, and sharing",
     body: [
       "Anyone can view live results, standings, and the medal table from the public Rankings and Medal Table pages - no login required.",
       "Every results page can be printed, downloaded as a PDF, or shared with a ready-made message inviting other coordinators to try Zaroda Sports.",
     ],
   },
   {
-    title: "8. Circulars and announcements",
+    title: "9. Circulars and announcements",
     body: [
       "Check the Circulars page for official announcements, which can include a downloadable PDF attachment alongside the written notice.",
     ],
